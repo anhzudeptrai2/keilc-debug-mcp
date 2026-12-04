@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__kdm__kdm_status",
+      "mcp__kdm__read_vars",
+      "mcp__kdm__read_memory",
+      "mcp__kdm__read_registers",
+      "mcp__kdm__lookup",
+      "mcp__kdm__read_log",
+      "mcp__kdm__call_stack",
+      "mcp__kdm__diagnose_fault",
+      "mcp__kdm__watch",
+      "mcp__kdm__snapshot",
+      "mcp__kdm__recorder",
+      "mcp__kdm__baseline",
+      "mcp__kdm__journal",
+      "mcp__kdm__read_output",
+      "mcp__kdm__rtos_tasks"
+    ],
+    "ask": [
+      "mcp__kdm__read_periph",
+      "mcp__kdm__halt",
+      "mcp__kdm__run",
+      "mcp__kdm__step",
+      "mcp__kdm__run_to",
+      "mcp__kdm__reset",
+      "mcp__kdm__breakpoint",
+      "mcp__kdm__build",
+      "mcp__kdm__write_var",
+      "mcp__kdm__write_memory",
+      "mcp__kdm__test_step",
+      "mcp__kdm__estop"
+    ]
+  }
+}

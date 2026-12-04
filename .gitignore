@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.bak
+
+# Cấu hình và log KDM của từng dự án (repo này chỉ giữ bản mẫu trong templates/)
+.kdm/
+
+# Header/DLL của Keil thuộc bản quyền Arm: không commit
+UVSC_C.h
+UVSOCK.h
+UVSC*.dll
+UVSC*.lib
+
+# File do uVision sinh ra khi mở/build fault lab
+firmware/fault_lab/build/
+firmware/fault_lab/uv_build/
+firmware/fault_lab/DebugConfig/
+firmware/fault_lab/RTE/
+*.uvguix.*
+*.lst
+*.scvd
+*.dep
+*.crf
+*.lnp
+*.iex
+*.build_log.htm
+
+# Hướng dẫn và cấu hình riêng của AI agent khi phát triển repo này: chỉ để ở máy
+/CLAUDE.md
+/AGENTS.md
+.claude/
+.devin/

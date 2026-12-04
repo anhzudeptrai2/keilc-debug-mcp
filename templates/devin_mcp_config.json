@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kdm": {
+      "command": "C:\\path\\to\\keilc-debug-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "kdm.server"],
+      "env": { "KDM_PROJECT": "C:\\path\\to\\your-keil-project" }
+    }
+  }
+}

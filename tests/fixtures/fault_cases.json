@@ -1,0 +1,26 @@
+{
+  "_comment": "Mỗi dòng trong bảng mục 6 của plan: một dump thanh ghi và kết quả mong đợi (golden).",
+  "cases": [
+    {"bit": "IACCVIOL", "CFSR": "0x00000001", "HFSR": "0x40000000", "ipsr": 4, "type": "MemManage", "top": "IACCVIOL"},
+    {"bit": "DACCVIOL", "CFSR": "0x00000082", "HFSR": "0x00000000", "MMFAR": "0x20008000", "ipsr": 4, "type": "MemManage", "top": "MPU chặn truy cập 0x20008000"},
+    {"bit": "MUNSTKERR", "CFSR": "0x00000008", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "MUNSTKERR"},
+    {"bit": "MSTKERR", "CFSR": "0x00000010", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "MSTKERR"},
+    {"bit": "MLSPERR", "CFSR": "0x00000020", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "MLSPERR"},
+    {"bit": "IBUSERR", "CFSR": "0x00000100", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "IBUSERR"},
+    {"bit": "PRECISERR", "CFSR": "0x00008200", "HFSR": "0x40000000", "BFAR": "0x30000000", "ipsr": 3, "type": "HardFault", "top": "không hợp lệ 0x30000000"},
+    {"bit": "IMPRECISERR", "CFSR": "0x00000400", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "IMPRECISERR"},
+    {"bit": "UNSTKERR", "CFSR": "0x00000800", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "UNSTKERR"},
+    {"bit": "STKERR", "CFSR": "0x00001000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "STKERR"},
+    {"bit": "LSPERR", "CFSR": "0x00002000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "LSPERR"},
+    {"bit": "UNDEFINSTR", "CFSR": "0x00010000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "UNDEFINSTR"},
+    {"bit": "INVSTATE", "CFSR": "0x00020000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "INVSTATE"},
+    {"bit": "INVPC", "CFSR": "0x00040000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "INVPC"},
+    {"bit": "NOCP", "CFSR": "0x00080000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "NOCP"},
+    {"bit": "STKOF", "CFSR": "0x00100000", "HFSR": "0x00000000", "ipsr": 6, "type": "UsageFault", "top": "STKOF"},
+    {"bit": "UNALIGNED", "CFSR": "0x01000000", "HFSR": "0x00000000", "ipsr": 6, "type": "UsageFault", "top": "UNALIGNED"},
+    {"bit": "DIVBYZERO", "CFSR": "0x02000000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "DIVBYZERO"},
+    {"bit": "FORCED", "CFSR": "0x00000000", "HFSR": "0x40000000", "ipsr": 3, "type": "HardFault", "top": "FORCED"},
+    {"bit": "VECTTBL", "CFSR": "0x00000000", "HFSR": "0x00000002", "ipsr": 3, "type": "HardFault", "top": "VECTTBL"},
+    {"bit": "DEBUGEVT", "CFSR": "0x00000000", "HFSR": "0x80000000", "ipsr": 3, "type": "HardFault", "top": "DEBUGEVT"}
+  ]
+}

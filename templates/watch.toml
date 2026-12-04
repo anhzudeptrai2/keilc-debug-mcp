@@ -1,0 +1,27 @@
+# Nhóm biến: Claude đọc cả nhóm bằng snapshot(group="core")
+[[group]]
+name = "core"
+desc = "Nhịp hệ thống, dùng cho flight recorder"
+exprs = ["uwTick"]
+
+# [[group]]
+# name = "uart"
+# exprs = ["rx_head", "rx_tail", "rx_overflow_cnt"]
+# periph = ["USART1.SR", "USART1.CR1"]      # USART1.DR bị chặn mặc định
+
+# Luật: kind = range | equals | not_equals | must_change | must_not_change |
+#       bits_clear | bits_set | max_rate | expr
+[[rule]]
+id = "systick-alive"
+expr = "uwTick"
+kind = "must_change"
+within_ms = 200
+severity = "critical"
+hint = "uwTick đứng yên: SysTick bị khoá hoặc CPU kẹt trong ISR"
+
+# [[rule]]
+# id = "rx-buf-bound"
+# expr = "((rx_head - rx_tail) & 0x1FF) <= 256"   # cần ngoặc: trong C, <= ưu tiên hơn &
+# kind = "expr"
+# consecutive = 3
+# severity = "error"

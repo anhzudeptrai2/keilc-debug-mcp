@@ -1,0 +1,56 @@
+schema_version = 2
+
+[project]
+name = "__NAME__"
+uvprojx = "__UVPROJX__"              # tương đối so với gốc dự án
+target = "__TARGET__"                # tên target trong Keil
+axf = "auto"                         # auto = hỏi uVision, dự phòng đọc .uvprojx
+device = "auto"                      # auto = thẻ Device trong .uvprojx
+core = "auto"                        # hoặc cortex-m0 | cortex-m0plus | cortex-m3 | cortex-m4 | cortex-m7 | cortex-m33
+svd = "auto"                         # auto = thẻ SFDFile, rồi file .svd trong dự án, rồi thư mục Pack
+
+[chip]
+profile = "auto"                     # auto | stm32f1 | stm32f4 | generic-cortex-m
+
+[backend]
+type = "uvsc"                        # uvsc | pyocd | jlink (pyocd, jlink ở Phase 8)
+keil_dir = "auto"                    # auto = thư mục của UV4.exe đang chạy; không dựa vào TOOLS.INI
+uvsc_dll = "auto"                    # auto = UVSC64.dll nếu Python 64-bit
+uvsc_port = "auto"
+timeout_ms = 2000
+
+[safety]
+level = "read"                       # read | control | write
+confirm_control = true               # halt/step/reset phải được người dùng đồng ý
+allow_build = false                  # cho phép tool build
+write_regions = []                   # vd ["0x20000000-0x20004FFF"], chỉ dùng khi level = "write"
+write_allow = []                     # rỗng = không hạn chế; vd ["app.cmd", "app.*"]: write_var/test_step chỉ ghi các biến này
+estop = ""                           # lệnh dừng khẩn, vd "app.cmd = 99" (biến phải nằm trong write_allow); rỗng = tắt
+halt_warning = ""                    # vd "PWM motor vẫn xuất khi CPU dừng"
+periph_deny_extra = []               # thêm vào danh sách chặn đọc, vd ["SPI2.DR"]
+periph_allow = []                    # gỡ khỏi danh sách chặn (bạn chịu trách nhiệm)
+
+[sampling]
+max_rate_hz = 20
+max_duration_s = 60
+timebase = "uwTick"                  # biểu thức tick trên chip; "" = dùng giờ máy tính
+timebase_hz = 1000
+
+[recorder]
+enabled = false                      # bật flight recorder khi kết nối
+group = "core"                       # nhóm trong watch.toml
+rate_hz = 5
+window_s = 60
+
+[output]
+max_elems = 32                       # số phần tử mảng tối đa trả về
+max_depth = 3                        # độ sâu bung struct
+max_bytes = 8192                     # kích thước tối đa một kết quả tool
+
+[privacy]
+source_snippets = true               # false = không kèm đoạn source trong kết quả tool
+
+[logging]
+dir = ".kdm/logs"
+max_session_mb = 20
+keep_sessions = 50

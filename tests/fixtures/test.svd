@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SVD tổng hợp cho test: derivedFrom, dim, cluster, enum, readAction, thanh ghi chỉ ghi. -->
+<device>
+  <name>KDMTEST</name>
+  <size>32</size>
+  <access>read-write</access>
+  <peripherals>
+    <peripheral>
+      <name>TIM2</name>
+      <description>Timer 2</description>
+      <baseAddress>0x40000000</baseAddress>
+      <registers>
+        <register>
+          <name>CR1</name>
+          <addressOffset>0x00</addressOffset>
+          <size>16</size>
+          <fields>
+            <field>
+              <name>CEN</name><bitOffset>0</bitOffset><bitWidth>1</bitWidth>
+              <description>Counter enable</description>
+              <enumeratedValues>
+                <name>EnableState</name>
+                <enumeratedValue><name>Disabled</name><value>0</value></enumeratedValue>
+                <enumeratedValue><name>Enabled</name><value>1</value></enumeratedValue>
+              </enumeratedValues>
+            </field>
+            <field>
+              <name>UDIS</name><lsb>1</lsb><msb>1</msb>
+              <enumeratedValues derivedFrom="EnableState"/>
+            </field>
+            <field>
+              <name>CMS</name><bitRange>[6:5]</bitRange>
+              <enumeratedValues>
+                <enumeratedValue><name>Edge</name><value>#00</value></enumeratedValue>
+                <enumeratedValue><name>Center</name><value>#x1</value></enumeratedValue>
+                <enumeratedValue><name>Other</name><isDefault>true</isDefault></enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>EGR</name><addressOffset>0x14</addressOffset><access>write-only</access>
+        </register>
+        <register><name>ARR</name><addressOffset>0x2C</addressOffset></register>
+        <register><name>CCR1</name><addressOffset>0x34</addressOffset></register>
+        <register>
+          <dim>3</dim><dimIncrement>4</dimIncrement>
+          <name>MB[%s]</name><addressOffset>0x40</addressOffset>
+        </register>
+        <register derivedFrom="CCR1"><name>CCR2</name><addressOffset>0x38</addressOffset></register>
+      </registers>
+    </peripheral>
+    <peripheral derivedFrom="TIM2">
+      <name>TIM3</name>
+      <baseAddress>0x40000400</baseAddress>
+    </peripheral>
+    <peripheral>
+      <name>DMA1</name>
+      <baseAddress>0x40020000</baseAddress>
+      <registers>
+        <register><name>ISR</name><addressOffset>0x00</addressOffset></register>
+        <cluster>
+          <dim>2</dim><dimIncrement>0x14</dimIncrement><dimIndex>1,2</dimIndex>
+          <name>CH%s</name><addressOffset>0x08</addressOffset>
+          <register><name>CCR</name><addressOffset>0x00</addressOffset></register>
+          <register><name>CNDTR</name><addressOffset>0x04</addressOffset></register>
+        </cluster>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>USART1</name>
+      <baseAddress>0x40013800</baseAddress>
+      <registers>
+        <register><name>SR</name><addressOffset>0x00</addressOffset></register>
+        <register><name>DR</name><addressOffset>0x04</addressOffset></register>
+        <register><name>BRR</name><addressOffset>0x08</addressOffset></register>
+        <register><name>CR1</name><addressOffset>0x0C</addressOffset></register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>MAILBOX</name>
+      <baseAddress>0x40005000</baseAddress>
+      <registers>
+        <register>
+          <name>RXD</name><addressOffset>0x00</addressOffset>
+          <readAction>modifyExternal</readAction>
+        </register>
+        <register>
+          <name>STAT</name><addressOffset>0x04</addressOffset>
+          <fields>
+            <field><name>EVT</name><bitOffset>0</bitOffset><bitWidth>1</bitWidth>
+              <readAction>clear</readAction></field>
+          </fields>
+        </register>
+        <register><name>RXFIFO</name><addressOffset>0x08</addressOffset></register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>RCC</name>
+      <baseAddress>0x40021000</baseAddress>
+      <registers>
+        <register><name>APB2ENR</name><addressOffset>0x18</addressOffset></register>
+        <register><name>APB1ENR</name><addressOffset>0x1C</addressOffset></register>
+      </registers>
+    </peripheral>
+  </peripherals>
+</device>
